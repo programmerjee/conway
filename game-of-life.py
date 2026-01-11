@@ -44,7 +44,7 @@ def zombie_neighbor_count(board, x, y):
 			zombie_neighbor_count = zombie_neighbor_count + 1
 	return zombie_neighbor_count
 
-def next_cell_state(board, x, y, rng = random.random):
+def next_cell_state(board, x, y, rng=random):
 	if board[y, x] == ZOMBIE:
 		if has_live_neighbors(board, x, y):
 			return ZOMBIE
@@ -68,12 +68,15 @@ def next_cell_state(board, x, y, rng = random.random):
 			
 	return DEAD
 
-def evolve(board, rng = random.random):
-	new_board = np.zeros(board.size)
-	for y in range(0, board.shape[0]):
-		for x in range(0, board.shape[1]):
-			board[x, y] = next_cell_state(board, x, y, rng)
-	return board
+def evolve(board, rng=random):
+    new_board = np.zeros_like(board)
+
+    for y in range(board.shape[0]):
+        for x in range(board.shape[1]):
+            new_board[y, x] = next_cell_state(board, x, y, rng)
+
+    return new_board
+
 
 class RNG():
 	
